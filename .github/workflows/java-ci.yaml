@@ -19,4 +19,11 @@ jobs:
              pwd
              ls -la
              echo "Finished listing files in the repository"
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+             distribution: temurin
+             java-version: '21'
+      - name: Verify Java installation
+        run: java --version
              
