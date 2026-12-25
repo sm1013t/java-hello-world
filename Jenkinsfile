@@ -61,5 +61,15 @@ pipeline {
                 }
             }
         }
+
+        stage('Quality Gate') {
+            steps {
+                // Wait up to five minutes for SonarCloud to publish the analysis result.
+                // Abort the pipeline if the project does not pass its configured Quality Gate.
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
     }
 }
