@@ -1,6 +1,9 @@
 name: Java CI workflow for Maven Projects
 
 on: 
+  push:
+    branches:
+      - feature/github-actions
   workflow_dispatch:
 
 Jobs:
