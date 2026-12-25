@@ -26,4 +26,7 @@ jobs:
              java-version: '21'
       - name: Verify Java installation
         run: java --version
-             
+      - name: Verify Maven installation
+        run: mvn --version
+      - name: Build with Maven
+        run: mvn clean install -DskipTests
