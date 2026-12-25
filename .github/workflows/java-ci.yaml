@@ -6,7 +6,7 @@ on:
       - feature/github-actions
   workflow_dispatch:
 
-Jobs:
+jobs:
   build:
     runs-on: ubuntu-latest
 
@@ -18,5 +18,5 @@ Jobs:
              echo "Listing files in the repository"
              pwd
              ls -la
-             ls -R
+             echo "Finished listing files in the repository"
              
