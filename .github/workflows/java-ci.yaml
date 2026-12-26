@@ -51,14 +51,14 @@ jobs:
       #  with:
       #    name: junit-test-reports
       #    path: '**/target/surefire-reports/**'
-      #    if-no-files-found: warn
+     #      if-no-files-found: warn
 
       # Step 8: Verify JaCoCo coverage files
-      #- name: Verify JaCoCo Coverage Reports
-      #  if: always()
-      #  run: |
-      #    find . -path '*/target/site/jacoco/index.html'
-      #    find . -name 'jacoco.xml'
+      - name: Verify JaCoCo Coverage Reports
+        if: always()
+        run: |
+          find . -path '*/target/site/jacoco/index.html'
+          find . -name 'jacoco.xml'
 
       # Step 9: Upload JaCoCo coverage reports
       #- name: Upload JaCoCo Coverage Reports
@@ -67,7 +67,7 @@ jobs:
       #  with:
       #    name: jacoco-coverage-report
       #    path: '**/target/site/jacoco/**'
-      #    if-no-files-found: warn
+      #      if-no-files-found: warn
 
       # Step 10: Perform SonarCloud Analysis
       - name: SonarCloud Analysis
