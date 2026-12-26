@@ -1,6 +1,6 @@
 name: Java CI workflow for Maven Projects
 
-on: 
+on:
   push:
     branches:
       - feature/github-actions
@@ -58,7 +58,7 @@ jobs:
       #  if: always()
       #  run: |
       #    find . -path '*/target/site/jacoco/index.html'
-          find . -name 'jacoco.xml'
+      #    find . -name 'jacoco.xml'
 
       # Step 9: Upload JaCoCo coverage reports
       #- name: Upload JaCoCo Coverage Reports
@@ -68,7 +68,7 @@ jobs:
       #    name: jacoco-coverage-report
       #    path: '**/target/site/jacoco/**'
       #    if-no-files-found: warn
-      
+
       # Step 10: Perform SonarCloud Analysis
       - name: SonarCloud Analysis
         uses: SonarSource/sonarqube-scan-action@v6
