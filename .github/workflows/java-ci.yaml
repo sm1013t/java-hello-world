@@ -19,7 +19,7 @@ jobs:
              pwd
              ls -la
              echo "Finished listing files in the repository"
-             
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -45,27 +45,33 @@ jobs:
         run: mvn test
 
       # Step 7: Upload Surefire test reports
-      - name: Upload JUnit Test Reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: junit-test-reports
-          path: '**/target/surefire-reports/**'
-          if-no-files-found: warn
+      #- name: Upload JUnit Test Reports
+      #  if: always()
+      #  uses: actions/upload-artifact@v4
+      #  with:
+      #    name: junit-test-reports
+      #    path: '**/target/surefire-reports/**'
+      #    if-no-files-found: warn
 
       # Step 8: Verify JaCoCo coverage files
-      - name: Verify JaCoCo Coverage Reports
-        if: always()
-        run: |
-          find . -path '*/target/site/jacoco/index.html'
+      #- name: Verify JaCoCo Coverage Reports
+      #  if: always()
+      #  run: |
+      #    find . -path '*/target/site/jacoco/index.html'
           find . -name 'jacoco.xml'
 
       # Step 9: Upload JaCoCo coverage reports
-      - name: Upload JaCoCo Coverage Reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: jacoco-coverage-report
-          path: '**/target/site/jacoco/**'
-          if-no-files-found: warn
+      #- name: Upload JaCoCo Coverage Reports
+      #  if: always()
+      #  uses: actions/upload-artifact@v4
+      #  with:
+      #    name: jacoco-coverage-report
+      #    path: '**/target/site/jacoco/**'
+      #    if-no-files-found: warn
+      
+      # Step 10: Perform SonarCloud Analysis
+      - name: SonarCloud Analysis
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     
