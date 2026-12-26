@@ -9,15 +9,21 @@ jobs:
     steps:
       - name: build job
         run: echo "Running build job"
-  test:
+  unit-test:
     runs-on: ubuntu-latest
     needs: build
     steps:
-      - name: test job
-        run: echo "Running test job"
+      - name: unit test job
+        run: echo "Running unit-test job"
+  security-test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: security test job
+        run: echo "Running security-test job"
   deploy:
     runs-on: ubuntu-latest
-    needs: test
+    needs: [unit-test, security-test]
     steps:
       - name: deploy job
         run: echo "Running deploy job"
