@@ -39,3 +39,20 @@ jobs:
       - name: step 3 -skipped when condition is false
         if: ${{ 10 <= 5 }}
         run: echo "Condition is false, skipping conditional job"
+      - name: Step 4 - branch based on condition
+        if: ${{ github.ref_name == 'master' }}
+        run: echo "Running step 4 on master branch"
+  deploy-on-dev:
+    runs-on: ubuntu-latest
+    if: ${{ github.ref_name == 'dev' }}
+    needs: deploy
+    steps:
+      - name: deploy on dev job
+        run: echo "Running deploy-on-dev job"
+  deploy-on-feature:
+    runs-on: ubuntu-latest
+    if: ${{ github.ref_name == 'feature/github-actions' }}
+    needs: deploy
+    steps:
+      - name: deploy on feature job
+        run: echo "Running deploy-on-feature job"
