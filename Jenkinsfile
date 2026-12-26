@@ -45,8 +45,29 @@ pipeline {
 
                     // Provide SonarCloud connection settings and run the scanner.
                     withSonarQubeEnv('SonarCloudServer') {
-                        sh "${scannerHome}/bin/sonar-scanner"
+                        withEnv(["SONAR_SCANNER_HOME=${scannerHome}"]) {
+                            sh '''
+                             echo "BRANCH_NAME=$BRANCH_NAME"
+                             echo "GIT_BRANCH=$GIT_BRANCH"
+                             branch_name="${BRANCH_NAME:-${GIT_BRANCH#origin/}}"
+                             if [ -z "$branch_name" ]; then
+                                 echo "Unable to determine the current Git branch from BRANCH_NAME or GIT_BRANCH." >&2
+                                 exit 1
+                             fi
+                             "$SONAR_SCANNER_HOME/bin/sonar-scanner" "-Dsonar.branch.name=$branch_name"
+                          '''
+                        }
                     }
+                }
+            }
+        }
+
+        stage('Quality Gate') {
+            steps {
+                // Wait up to five minutes for SonarCloud to publish the analysis result.
+                // Abort the pipeline if the project does not pass its configured Quality Gate.
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
                 }
             }
         }
