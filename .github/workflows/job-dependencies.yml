@@ -9,15 +9,67 @@ jobs:
     steps:
       - name: build job
         run: echo "Running build job"
-  test:
+  unit-test:
     runs-on: ubuntu-latest
     needs: build
     steps:
-      - name: test job
-        run: echo "Running test job"
+      - name: unit test job
+        run: echo "Running unit-test job"
+  security-test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: security test job
+        run: echo "Running security-test job"
   deploy:
     runs-on: ubuntu-latest
-    needs: test
+    needs: [unit-test, security-test]
     steps:
       - name: deploy job
         run: echo "Running deploy job"
+  conditional-job:
+    runs-on: ubuntu-latest
+    needs: deploy
+    steps:
+      - name: step 1- always run
+        run: echo "Running step 1- always run"
+      - name: step 2-run if condition is true
+        if: ${{ 10 > 5 }}
+        run: echo "Condition is true, running conditional job"
+      - name: step 3 -skipped when condition is false
+        if: ${{ 10 <= 5 }}
+        run: echo "Condition is false, skipping conditional job"
+      - name: Step 4 - branch based on condition
+        if: ${{ github.ref_name == 'master' }}
+        run: echo "Running step 4 on master branch"
+  deploy-on-dev:
+    runs-on: ubuntu-latest
+    if: ${{ github.ref_name == 'dev' }}
+    needs: deploy
+    steps:
+      - name: deploy on dev job
+        run: echo "Running deploy-on-dev job"
+  deploy-on-feature:
+    runs-on: ubuntu-latest
+    if: ${{ github.ref_name == 'feature/github-actions' }}
+    needs: deploy
+    steps:
+      - name: deploy on feature job
+        run: echo "Running deploy-on-feature job"
+  status-practice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulate failure
+        run: exit 1
+
+      - name: Runs on success
+        if: ${{ success() }}
+        run: echo "Previous steps succeeded"
+
+      - name: Runs on failure
+        if: ${{ failure() }}
+        run: echo "A previous step failed"
+
+      - name: Runs regardless of result
+        if: ${{ always() }}
+        run: echo "Final status check"
