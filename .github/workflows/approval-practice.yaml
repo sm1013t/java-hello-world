@@ -1,0 +1,20 @@
+name: Environment Approval Practice
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulate Build
+        run: echo "Build successful"
+
+  deploy-production:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: dev
+
+    steps:
+      - name: Simulate Deployment
+        run: echo "Production deployment approved"
