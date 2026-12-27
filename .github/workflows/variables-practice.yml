@@ -27,3 +27,16 @@ jobs:
         run: |
           echo "Build Version: $BUILD_VERSION"
           echo "Application: $APP_NAME"
+
+      - name: Read Repository Variable
+        run: |
+          echo "Environment: ${{ vars.APP_ENVIRONMENT }}"
+
+  environment-practice:
+
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - name: Read Environment Variable
+        run: |
+          echo "Deployment Region: ${{ vars.DEPLOY_REGION }}"
