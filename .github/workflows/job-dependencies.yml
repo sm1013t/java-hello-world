@@ -56,3 +56,20 @@ jobs:
     steps:
       - name: deploy on feature job
         run: echo "Running deploy-on-feature job"
+  status-practice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulate failure
+        run: exit 1
+
+      - name: Runs on success
+        if: ${{ success() }}
+        run: echo "Previous steps succeeded"
+
+      - name: Runs on failure
+        if: ${{ failure() }}
+        run: echo "A previous step failed"
+
+      - name: Runs regardless of result
+        if: ${{ always() }}
+        run: echo "Final status check"

@@ -1,0 +1,29 @@
+name: Variables Practice
+
+on:
+  workflow_dispatch:
+
+# Workflow-level variable
+env:
+  APP_NAME: java-maven-project
+
+jobs:
+  variable-demo:
+    runs-on: ubuntu-latest
+
+    # Job-level variable
+    env:
+      ENVIRONMENT: dev
+
+    steps:
+      - name: Display Workflow and Job Variables
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Environment: $ENVIRONMENT"
+
+      - name: Display Step Variable
+        env:
+          BUILD_VERSION: 1.0.0
+        run: |
+          echo "Build Version: $BUILD_VERSION"
+          echo "Application: $APP_NAME"
