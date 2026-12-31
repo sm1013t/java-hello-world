@@ -1,0 +1,34 @@
+name: Artifact Sharing Practice
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Build File
+        run: |
+          mkdir -p output
+          echo "Version: 1.0.0" > output/build-info.txt
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-files
+          path: output/build-info.txt
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: build-files
+          path: downloaded-files
+
+      - name: Verify File
+        run: |
+          ls -la downloaded-files
+          cat downloaded-files/build-info.txt
