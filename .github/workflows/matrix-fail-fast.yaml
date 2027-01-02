@@ -1,0 +1,32 @@
+name: Matrix Strategy - Fail Fast Practice
+
+on:
+  workflow_dispatch:
+
+jobs:
+  matrix-test:
+    runs-on: ubuntu-latest
+    # fail-fast: controls cancellation behavior when a matrix job fails
+    # Setting it to false ensures that all matrix jobs run to completion even if one fails.
+    # If set to true (default), the failure of any matrix job will cancel the remaining jobs.
+    # This is useful when you want to stop the workflow early on failure to save resources.
+    strategy:
+      fail-fast: false
+      matrix:
+        java-version: ['17', '21']
+
+    steps:
+      - name: Display Java Version
+        run: echo "Testing Java ${{ matrix.java-version }}"
+
+      - name: Simulate Test
+        env:
+          JAVA_VERSION: ${{ matrix.java-version }}
+        run: |
+          if [ "$JAVA_VERSION" = "17" ]; then
+            echo "Simulating failure on Java 17"
+            exit 1
+          fi
+
+          echo "Java 21 test passed"
+          sleep 20

@@ -1,0 +1,16 @@
+name: Reusable Java Build
+
+on:
+  workflow_call:
+    inputs:
+      java-version:
+        required: true
+        type: string
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display Java Version
+        run: echo "Building with Java ${{ inputs.java-version }}"

@@ -1,0 +1,27 @@
+name: Matrix Strategy Practice
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        java-version: ['17', '21']
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java-version }}
+      # suppose we want to run java application on both Java 17 and Java 21 versions
+      - name: Run Java Application
+        run: |
+          echo "Running Java application with version: ${{ matrix.java-version }}"
+          java -version
