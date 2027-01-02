@@ -2,9 +2,18 @@ name: Caller Java Build
 
 on:
   workflow_dispatch:
+    inputs:
+      java-version:
+        description: 'Java version to use for the build'
+        required: true
+        default: '21'
 
 jobs:
   call-build:
     uses: ./.github/workflows/reusable-java-build.yaml
     with:
       java-version: '21'
+  call-build-with-input:
+    uses: ./.github/workflows/reusable-java-build.yaml
+    with:
+      java-version: ${{ github.event.inputs.java-version }}
