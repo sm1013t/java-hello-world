@@ -1,0 +1,10 @@
+name: Caller Java Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  call-build:
+    uses: ./.github/workflows/reusable-java-build.yaml
+    with:
+      java-version: '21'
